@@ -1,0 +1,15 @@
+database:
+  host: localhost
+  port: 5432
+  user: inventoryuser
+  password: inventorypass
+  dbname: inventorydb
+
+redis:
+  host: localhost
+  port: 6379
+
+kafka:
+  brokers:
+    - localhost:9092
+  topic: order-created

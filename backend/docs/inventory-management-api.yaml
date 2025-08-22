@@ -1,0 +1,88 @@
+openapi: 3.0.3
+info:
+  title: Inventory Management Service API
+  version: 1.0.0
+  description: API for managing inventory and querying stock levels.
+servers:
+  - url: http://localhost:8081/api/v1
+paths:
+  /inventory/{productId}:
+    get:
+      summary: Get inventory details for a product
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Inventory details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Inventory'
+        '404':
+          description: Product not found
+        '500':
+          description: Internal server error
+  /inventory/reserve:
+    post:
+      summary: Reserve inventory for an order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InventoryReservationRequest'
+      responses:
+        '200':
+          description: Reservation successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryReservationResponse'
+        '400':
+          description: Invalid request
+        '409':
+          description: Insufficient inventory
+components:
+  schemas:
+    Inventory:
+      type: object
+      properties:
+        productId:
+          type: string
+        availableQuantity:
+          type: integer
+    InventoryReservationRequest:
+      type: object
+      required:
+        - orderId
+        - items
+      properties:
+        orderId:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryItem'
+    InventoryItem:
+      type: object
+      required:
+        - productId
+        - quantity
+      properties:
+        productId:
+          type: string
+        quantity:
+          type: integer
+    InventoryReservationResponse:
+      type: object
+      properties:
+        orderId:
+          type: string
+        reserved:
+          type: boolean
+        message:
+          type: string

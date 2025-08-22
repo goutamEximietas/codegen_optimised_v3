@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/orderdb
+    username: orderuser
+    password: orderpass
+  kafka:
+    bootstrap-servers: localhost:9092
+    topic: order-created
+server:
+  port: 8080
+logging:
+  level:
+    root: INFO

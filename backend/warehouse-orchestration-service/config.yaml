@@ -1,0 +1,21 @@
+database:
+  neo4j_uri: bolt://localhost:7687
+  neo4j_user: neo4j
+  neo4j_password: neo4jpass
+  postgres_host: localhost
+  postgres_port: 5432
+  postgres_user: warehouseuser
+  postgres_password: warehousepass
+  postgres_dbname: warehousedb
+
+mqtt:
+  broker: tcp://localhost:1883
+
+grpc:
+  host: localhost
+  port: 50051
+
+kafka:
+  brokers:
+    - localhost:9092
+  topic: inventory-reserved

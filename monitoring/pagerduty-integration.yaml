@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pagerduty-config
+  namespace: monitoring
+data:
+  routing_key: "your-pagerduty-routing-key"

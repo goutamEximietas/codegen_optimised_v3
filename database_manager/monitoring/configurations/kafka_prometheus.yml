@@ -1,0 +1,14 @@
+# Prometheus scrape configuration for Kafka exporter
+
+scrape_configs:
+  - job_name: 'kafka'
+    static_configs:
+      - targets: ['localhost:9308']  # Kafka exporter endpoint
+
+# Metrics to monitor:
+# - kafka_server_brokertopicmetrics_messagesin_total
+# - kafka_consumer_lag
+# - kafka_server_replicamanager_underreplicatedpartitions
+# - kafka_network_requestmetrics_requestlatency_avg
+
+# Alerting rules should be configured separately in Alertmanager

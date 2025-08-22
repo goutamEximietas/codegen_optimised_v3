@@ -1,0 +1,28 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "Security Events Overview",
+    "panels": [
+      {
+        "type": "table",
+        "title": "Failed Login Attempts",
+        "targets": [
+          {
+            "expr": "increase(failed_login_total[5m])",
+            "legendFormat": "{{user}}"
+          }
+        ]
+      },
+      {
+        "type": "graph",
+        "title": "Suspicious API Access",
+        "targets": [
+          {
+            "expr": "increase(suspicious_api_access_total[5m])",
+            "legendFormat": "{{api}}"
+          }
+        ]
+      }
+    ]
+  }
+}

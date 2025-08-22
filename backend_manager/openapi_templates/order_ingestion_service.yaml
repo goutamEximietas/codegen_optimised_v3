@@ -1,0 +1,86 @@
+openapi: 3.0.3
+info:
+  title: Order Ingestion Service API
+  version: 1.0.0
+servers:
+  - url: https://api.example.com/v1
+paths:
+  /orders:
+    post:
+      summary: Create a new order
+      operationId: createOrder
+      security:
+        - OAuth2: [write]
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderRequest'
+      responses:
+        '201':
+          description: Order created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+        '400':
+          description: Invalid order data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+components:
+  schemas:
+    OrderRequest:
+      type: object
+      properties:
+        customerId:
+          type: string
+          description: ID of the customer placing the order
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItem'
+      required:
+        - customerId
+        - items
+    OrderItem:
+      type: object
+      properties:
+        productId:
+          type: string
+        quantity:
+          type: integer
+          minimum: 1
+      required:
+        - productId
+        - quantity
+    OrderResponse:
+      type: object
+      properties:
+        orderId:
+          type: string
+        status:
+          type: string
+      required:
+        - orderId
+        - status
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+      required:
+        - code
+        - message
+security:
+  - OAuth2: [read, write]
+  - ApiKeyAuth: []

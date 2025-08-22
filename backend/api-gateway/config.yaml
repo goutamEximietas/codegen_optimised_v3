@@ -1,0 +1,14 @@
+auth:
+  oauth2:
+    authorization_url: https://auth.example.com/oauth/authorize
+    token_url: https://auth.example.com/oauth/token
+  api_key:
+    header_name: X-API-KEY
+  jwt:
+    issuer: https://auth.example.com/
+    audience: task-management
+rbac:
+  roles:
+    - admin
+    - user
+    - guest

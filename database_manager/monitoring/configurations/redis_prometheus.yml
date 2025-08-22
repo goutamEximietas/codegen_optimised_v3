@@ -1,0 +1,16 @@
+# Prometheus scrape configuration for Redis exporter
+
+scrape_configs:
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['localhost:9121']  # Redis exporter endpoint
+
+# Metrics to monitor:
+# - redis_commands_processed_total
+# - redis_connected_clients
+# - redis_memory_used_bytes
+# - redis_evicted_keys_total
+# - redis_keyspace_hits_total
+# - redis_keyspace_misses_total
+
+# Alerting rules should be configured separately in Alertmanager

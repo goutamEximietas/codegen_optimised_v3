@@ -1,0 +1,33 @@
+stages:
+  - lint
+  - sast
+  - test
+  - deploy
+
+lint:
+  stage: lint
+  script:
+    - echo "Running linter..."
+    - # Add linter commands here
+
+sast:
+  stage: sast
+  script:
+    - echo "Running SAST..."
+    - # Add SAST commands here
+
+test:
+  stage: test
+  script:
+    - echo "Running unit and integration tests..."
+    - # Add test commands here
+
+deploy:
+  stage: deploy
+  script:
+    - echo "Deploying to Kubernetes..."
+    - kubectl apply -f kubernetes-config/namespaces.yaml
+    - helm upgrade --install task-service helm-charts/task-service
+  environment:
+    name: dev
+    url: http://task-service.dev.svc.cluster.local

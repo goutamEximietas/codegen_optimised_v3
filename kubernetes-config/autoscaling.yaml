@@ -1,0 +1,14 @@
+apiVersion: autoscaling/v2beta2
+kind: ClusterAutoscaler
+metadata:
+  name: cluster-autoscaler
+  namespace: kube-system
+spec:
+  scaleDown:
+    enabled: true
+    delayAfterAdd: 10m
+    delayAfterDelete: 1m
+    delayAfterFailure: 3m
+  resourceLimits:
+    cpu: 1000m
+    memory: 2Gi

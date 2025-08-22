@@ -1,0 +1,101 @@
+openapi: 3.0.3
+info:
+  title: Inventory Management Service API
+  version: 1.0.0
+servers:
+  - url: https://api.example.com/v1
+paths:
+  /inventory:
+    get:
+      summary: Get inventory status
+      operationId: getInventory
+      security:
+        - OAuth2: [read]
+        - ApiKeyAuth: []
+      parameters:
+        - in: query
+          name: productId
+          schema:
+            type: string
+          required: false
+          description: Filter by product ID
+      responses:
+        '200':
+          description: Inventory details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+  /inventory/{productId}:
+    put:
+      summary: Update inventory for a product
+      operationId: updateInventory
+      security:
+        - OAuth2: [write]
+        - ApiKeyAuth: []
+      parameters:
+        - in: path
+          name: productId
+          schema:
+            type: string
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InventoryUpdateRequest'
+      responses:
+        '200':
+          description: Inventory updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryResponse'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+components:
+  schemas:
+    InventoryResponse:
+      type: object
+      properties:
+        productId:
+          type: string
+        availableQuantity:
+          type: integer
+      required:
+        - productId
+        - availableQuantity
+    InventoryUpdateRequest:
+      type: object
+      properties:
+        quantity:
+          type: integer
+          description: New quantity available
+      required:
+        - quantity
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+      required:
+        - code
+        - message
+security:
+  - OAuth2: [read, write]
+  - ApiKeyAuth: []

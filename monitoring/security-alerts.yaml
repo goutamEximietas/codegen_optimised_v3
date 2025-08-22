@@ -1,0 +1,19 @@
+groups:
+- name: security-alerts
+  rules:
+  - alert: FailedLoginAttempts
+    expr: increase(failed_login_total[5m]) > 5
+    for: 10m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Multiple failed login attempts detected"
+      description: "More than 5 failed login attempts within 5 minutes."
+  - alert: SuspiciousAPIAccess
+    expr: increase(suspicious_api_access_total[5m]) > 3
+    for: 10m
+    labels:
+      severity: warning
+    annotations:
+      summary: "Suspicious API access detected"
+      description: "More than 3 suspicious API access events within 5 minutes."

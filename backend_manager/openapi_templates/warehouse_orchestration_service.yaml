@@ -1,0 +1,97 @@
+openapi: 3.0.3
+info:
+  title: Warehouse Orchestration Service API
+  version: 1.0.0
+servers:
+  - url: https://api.example.com/v1
+paths:
+  /tasks:
+    get:
+      summary: List warehouse tasks
+      operationId: listTasks
+      security:
+        - OAuth2: [read]
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: List of tasks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Task'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+  /tasks/{taskId}:
+    put:
+      summary: Update task status
+      operationId: updateTaskStatus
+      security:
+        - OAuth2: [write]
+        - ApiKeyAuth: []
+      parameters:
+        - in: path
+          name: taskId
+          schema:
+            type: string
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskStatusUpdate'
+      responses:
+        '200':
+          description: Task updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+components:
+  schemas:
+    Task:
+      type: object
+      properties:
+        taskId:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+      required:
+        - taskId
+        - status
+    TaskStatusUpdate:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+      required:
+        - code
+        - message
+security:
+  - OAuth2: [read, write]
+  - ApiKeyAuth: []
